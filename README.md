@@ -1,0 +1,26 @@
+# Diorama Mods
+
+A Mixin addon for the **original [Diorama](https://github.com/SunkenInTime/diorama) 0.13.0** on **Forge 1.20.1**. Install the original Diorama jar and this one together; nothing of Diorama is replaced.
+
+## What it adds
+
+- **FTB Chunks claiming on the fullscreen map** (needs FTB Chunks): right-click a chunk for Claim / Unclaim / Enable or Disable force loading. Right-drag a rectangle (up to 1024 chunks) and let go to do the same for the whole area.
+- **Claim styles**: Surface (Diorama's own), Ground outline, Walls. The two flat styles stay aligned with the chunk grid on the tilted map and also show in caves. Force-loaded chunks get a checker pattern.
+- **Minimap info lines**: separate size for coordinates, biome, claim and time (Off hides one), line order, text alignment, and a claim line with the owner's colour (icon, text, both, none).
+- **Radar text size**: its own size for the names on the minimap's radar.
+- **Portuguese (pt_br) translation** of all of Diorama 0.13.0.
+
+Settings are in **Mods > Diorama Mods > Config** (file `config/diorama-mods.json`). Diorama's own settings file is not touched, and its own Minimap-tab text size still sets the compass.
+
+## Limits (be aware)
+
+- Not compiled or run yet by its author: the first build may need small fixes.
+- Every hook is optional: if a Diorama update renames something, that feature switches itself off and the game still starts (see the log for `diorama_mods`). It is written for Diorama **0.13.x** only.
+- Claim lines and menu entries read claims from FTB Chunks through Diorama; "Unclaim" is offered for any claimed chunk and the server decides.
+- Diorama's original "Coordinates / Biome" tickboxes no longer hide those lines; use the sizes here.
+
+## Building
+
+1. Copy the original `diorama-0.13.0+forge-1.20.1.jar` into `libs/` (it is only compiled against, never packed).
+2. `./gradlew build` (Gradle needs JDK 25, the toolchain JDK 17).
+3. The jar is `build/libs/diorama-mods-<version>.jar`; put it in `mods/` next to Diorama.

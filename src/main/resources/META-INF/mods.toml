@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "diorama_mods"
+version = "${version}"
+displayName = "Diorama Mods"
+description = "Adds to Diorama 0.13.0: FTB Chunks claiming from the map, claim styles, configurable minimap info lines, radar text size and a Portuguese translation."
+authors = "LeonardHM"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.diorama_mods]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.diorama_mods]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.diorama_mods]]
+modId = "diorama"
+mandatory = true
+versionRange = "[0.13.0,0.14)"
+ordering = "AFTER"
+side = "CLIENT"

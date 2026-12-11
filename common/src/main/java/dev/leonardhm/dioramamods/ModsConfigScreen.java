@@ -101,7 +101,7 @@ public final class ModsConfigScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-		this.renderBackground(graphics);
+		graphics.fill(0, 0, this.width, this.height, 0xD0101010);
 		graphics.drawCenteredString(this.font, this.title, this.width / 2, 14, 0xFFFFFF);
 		graphics.drawString(this.font, Component.translatable("diorama_mods.config.order"), this.width / 2 - 155, 128, 0xAAAAAA);
 		super.render(graphics, mouseX, mouseY, partialTick);

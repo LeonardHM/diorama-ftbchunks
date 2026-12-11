@@ -9,7 +9,6 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.fml.ModList;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,7 +37,7 @@ public final class Ftb {
 	public static boolean available() {
 		if (!started) {
 			started = true;
-			if (!ModList.get().isLoaded("ftbchunks")) {
+			if (!Platform.isLoaded("ftbchunks")) {
 				failed = true;
 			} else {
 				try {

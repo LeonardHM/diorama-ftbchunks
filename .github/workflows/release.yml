@@ -1,8 +1,11 @@
-name: Release
-# Push a tag like v0.1.0 (or run it by hand) to build the addon and attach the jar to a GitHub Release.
-# Put the download link of the ORIGINAL Diorama jar (the Forge 1.20.1 one) in diorama-jar-url.txt.
+name: Build and release
+# Runs on every push to this branch (the jars are kept as a downloadable artifact of the run) and on a tag
+# like v0.1.0 (the jars are also attached to a GitHub Release). Can be started by hand from the Actions tab too.
+# diorama-jar-url-forge.txt and diorama-jar-url-neoforge.txt hold the direct links to the ORIGINAL Diorama jars;
+# they are compiled against and never packed.
 on:
   push:
+    branches: ['addon/**']
     tags: ['v*']
   workflow_dispatch:
 
@@ -18,19 +21,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Download the original Diorama jar (compiled against only, never packed)
+      - name: Download the original Diorama jars
         run: |
-          mkdir -p libs
-          curl -fL "$(cat diorama-jar-url.txt)" -o libs/diorama.jar
+          mkdir -p libs/forge libs/neoforge
+          curl -fL "$(cat diorama-jar-url-forge.txt)" -o libs/forge/diorama.jar
+          curl -fL "$(cat diorama-jar-url-neoforge.txt)" -o libs/neoforge/diorama.jar
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build --no-daemon
+      - name: Collect the jars
+        run: |
+          mkdir -p dist
+          cp forge-1.20.1/build/libs/diorama-mods-*.jar neoforge-1.21.1/build/libs/diorama-mods-*.jar dist/
+          ls dist
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/diorama-mods-*.jar
+          files: dist/*.jar
           generate_release_notes: true
       - uses: actions/upload-artifact@v4
         with:
           name: diorama-mods
-          path: build/libs/diorama-mods-*.jar
+          path: dist/*.jar

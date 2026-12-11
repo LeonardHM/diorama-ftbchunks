@@ -1,7 +1,6 @@
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 build/
 .gradle/
 run/
 .idea/
-*.iml
-*.jar
-!gradle/wrapper/gradle-wrapper.jar

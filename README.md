@@ -1,6 +1,6 @@
 # Diorama Mods
 
-A Mixin addon for the **original [Diorama](https://github.com/SunkenInTime/diorama) 0.13.0** on **Forge 1.20.1**. Install the original Diorama jar and this one together; nothing of Diorama is replaced.
+A Mixin addon for the **original [Diorama](https://github.com/SunkenInTime/diorama) 0.13.0** on **Forge 1.20.1** and **NeoForge 1.21.1**. Install the original Diorama jar for your loader and this one together; nothing of Diorama is replaced.
 
 ## What it adds
 
@@ -21,6 +21,10 @@ Settings are in **Mods > Diorama Mods > Config** (file `config/diorama-mods.json
 
 ## Building
 
-1. Copy the original `diorama-0.13.0+forge-1.20.1.jar` into `libs/` (it is only compiled against, never packed).
-2. `./gradlew build` (Gradle needs JDK 25, the toolchain JDK 17).
-3. The jar is `build/libs/diorama-mods-<version>.jar`; put it in `mods/` next to Diorama.
+One source tree (`common/`), one jar per loader: `forge-1.20.1/` and `neoforge-1.21.1/`.
+
+**On GitHub (easiest):** put the direct links to the original Diorama jars in `diorama-jar-url-forge.txt` and `diorama-jar-url-neoforge.txt`, enable Actions on the repository, then push to this branch or push a tag like `v0.1.0`. The jars are in the run's artifacts (and on the Release for a tag).
+
+**Locally:** put the original jars in `libs/forge/` and `libs/neoforge/` (they are only compiled against, never packed), then `./gradlew build` (Gradle needs JDK 25). Jars: `forge-1.20.1/build/libs/` and `neoforge-1.21.1/build/libs/`.
+
+Neither jar has been compiled or run yet by its author: the first build may need small fixes. The NeoForge port is the less checked of the two.

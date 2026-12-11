@@ -9,7 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraftforge.fml.loading.FMLPaths;
 
 /** This addon's own settings, kept in config/diorama-mods.json (Diorama's settings file is untouched). */
 public final class Cfg {
@@ -49,7 +48,7 @@ public final class Cfg {
 	}
 
 	private static Path file() {
-		return FMLPaths.CONFIGDIR.get().resolve("diorama-mods.json");
+		return Platform.configDir().resolve("diorama-mods.json");
 	}
 
 	private static Cfg load() {

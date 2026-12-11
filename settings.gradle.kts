@@ -11,3 +11,4 @@ plugins {
 }
 
 rootProject.name = "diorama-mods"
+include("forge-1.20.1", "neoforge-1.21.1")

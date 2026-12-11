@@ -1,0 +1,16 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.leonardhm.dioramamods.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MapLevelMixin",
+		"MapTileAccess",
+		"MinimapHudMixin",
+		"RadarMixin",
+		"MapScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

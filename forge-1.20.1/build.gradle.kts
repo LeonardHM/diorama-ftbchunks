@@ -1,12 +1,10 @@
-// Diorama Mods: Mixin addon for the ORIGINAL Diorama 0.13.0 on Forge 1.20.1.
-// Put the original jar (diorama-0.13.0+forge-1.20.1.jar) in libs/ to compile against it, then:
-//   ./gradlew build   ->   build/libs/diorama-mods-<version>.jar
+// Forge 1.20.1. Compiles against the original Diorama jar for Forge 1.20.1, put in ../libs/forge/
 plugins {
 	java
 	id("net.neoforged.moddev.legacyforge") version "2.0.148"
 }
 
-version = property("mod_version") as String
+version = "${rootProject.property("mod_version")}+forge-1.20.1"
 group = "dev.leonardhm"
 base.archivesName = "diorama-mods"
 
@@ -14,8 +12,13 @@ repositories {
 	mavenCentral()
 }
 
+sourceSets.main {
+	java.srcDir("../common/src/main/java")
+	resources.srcDir("../common/src/main/resources")
+}
+
 legacyForge {
-	version = "${property("minecraft_version")}-${property("forge_version")}"
+	version = "1.20.1-47.4.28"
 	mods {
 		register("diorama_mods") { sourceSet(sourceSets.main.get()) }
 	}
@@ -26,11 +29,10 @@ mixin {
 	config("diorama_mods.mixins.json")
 }
 
-val dioramaJars = fileTree("libs") { include("*.jar") }
+val dioramaJars = fileTree("../libs/forge") { include("*.jar") }
 
 dependencies {
 	annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
-	// Diorama's own jar: compiled against, never packed.
 	compileOnly(dioramaJars)
 	compileOnly("org.jspecify:jspecify:1.0.0")
 }
@@ -38,7 +40,7 @@ dependencies {
 tasks.register("checkDioramaJar") {
 	doFirst {
 		if (dioramaJars.isEmpty) {
-			throw GradleException("Put the original Diorama jar (diorama-0.13.0+forge-1.20.1.jar) in the libs/ folder first.")
+			throw GradleException("Put the original Diorama jar for Forge 1.20.1 in libs/forge/ first.")
 		}
 	}
 }

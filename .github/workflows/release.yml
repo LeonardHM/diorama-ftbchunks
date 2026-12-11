@@ -1,7 +1,7 @@
 name: Release
-# Runs on every push to this branch (jars kept as an artifact of the run) and on a tag like v0.13.0-mods.1 (jars also on a Release).
-# Before: (or run by hand) to build every version of Diorama with these modifications
-# and attach the jars to a GitHub Release.
+# Runs on every push to this branch: one job per Minecraft version/loader (like ./gradlew :1.20.1-forge:build),
+# so one failing version doesn't hide the others. Each job keeps its jar as an artifact of the run.
+# Push a tag like v0.13.0-mods.1 and the jars of the versions that built are also attached to a GitHub Release.
 on:
   push:
     branches: ['release/**']
@@ -14,6 +14,32 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 1.20.1-forge
+          - 1.21.1-neoforge
+          - 1.21.1
+          - 1.21.3
+          - 1.21.4
+          - 1.21.5
+          - 1.21.6
+          - 1.21.9
+          - 1.21.11
+          - 26.1
+          - 26.2
+          - 26.3
+          - 1.21-neoforge
+          - 1.21.3-neoforge
+          - 1.21.4-neoforge
+          - 1.21.5-neoforge
+          - 1.21.8-neoforge
+          - 1.21.10-neoforge
+          - 1.21.11-neoforge
+          - 26.1.2-neoforge
+          - 26.2-neoforge
+          - 26.3-neoforge
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,20 +47,28 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build --no-daemon --continue
-      - name: Collect the jars
-        if: always()
+      - run: ./gradlew :${{ matrix.project }}:build --no-daemon
+      - name: Collect the jar
         run: |
           mkdir -p dist
-          find versions -path '*/build/libs/*.jar' ! -name '*-sources.jar' ! -name '*-dev*.jar' -exec cp {} dist/ \;
+          find versions/${{ matrix.project }}/build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev*.jar' -exec cp {} dist/ \;
           ls dist
-      - name: Release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diorama-${{ matrix.project }}
+          path: dist/*.jar
+
+  release:
+    needs: build
+    if: always() && startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: diorama-*
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.jar
           generate_release_notes: true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: diorama-jars
-          path: dist/*.jar

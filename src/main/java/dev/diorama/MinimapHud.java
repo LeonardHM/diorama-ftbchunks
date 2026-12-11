@@ -592,10 +592,10 @@ public final class MinimapHud implements HudElement {
 		return withDay ? Component.translatable("diorama.minimap.day", day, time).getString() : time;
 	}
 
-	/** A line under the minimap. */
 	/** An info line with no colour swatch. Not -1, which is opaque white, a colour a clan can have. */
 	private static final int NO_SWATCH = 0;
 
+	/** A line under the minimap. */
 	private record InfoLine(String text, int color, float scale, int swatchColor) {
 	}
 

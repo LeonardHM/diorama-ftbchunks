@@ -203,7 +203,7 @@ public final class SettingsScreen extends Screen {
 		radar.choice("player_names", Settings.NameTags.values(), () -> s.playerNames, v -> s.playerNames = v);
 		radar.slider("radar_text_size", nearestIndex(textSizes, s.radarTextSize), textSizes.length,
 			i -> s.radarTextSize = textSizes[i], i -> Component.literal(textSizes[i] + "%"));
-		radar.lastTwoSideBySide(TEXT_SLIDER);
+		radar.lastTwoSideBySide();
 		int[] ranges = Settings.RANGES;
 		radar.slider("range", indexOf(ranges, s.radarRange), ranges.length, i -> s.radarRange = ranges[i], i -> Component.literal(ranges[i] + " m"));
 		radar.open("radar_categories", RadarCategoriesScreen.summary(), () -> this.minecraft.gui.setScreen(new RadarCategoriesScreen(this)));

@@ -1,0 +1,16 @@
+{
+	"key.categories.diorama_ftb_claims": "Diorama FTB Claims",
+	"key.diorama_ftb_claims.open": "Abrir a tela de claims",
+	"diorama_ftb_claims.title": "Claims",
+	"diorama_ftb_claims.tool.claim": "Reivindicar",
+	"diorama_ftb_claims.tool.unclaim": "Remover claim",
+	"diorama_ftb_claims.tool.load": "Forçar carregamento",
+	"diorama_ftb_claims.tool.unload": "Parar de forçar carregamento",
+	"diorama_ftb_claims.hint": "Arrastar com o botão esquerdo: selecionar chunks · Arrastar com o direito: mover · Rolagem: zoom · 1-4: ferramenta · Esc: fechar",
+	"diorama_ftb_claims.chunk": "Chunk %s, %s",
+	"diorama_ftb_claims.selection": "%s chunks (%s, %s) a (%s, %s)",
+	"diorama_ftb_claims.too_big": "Chunks demais: no máximo %s por vez",
+	"diorama_ftb_claims.no_ftb": "O FTB Chunks não está disponível aqui, então nada pode ser reivindicado",
+	"diorama_ftb_claims.no_map": "O Diorama não pode mostrar o mapa agora",
+	"diorama_ftb_claims.claims_off": "Dica: ative Mostrar claims nas configurações do Diorama (Overlays) para ver quem é dono de quê"
+}

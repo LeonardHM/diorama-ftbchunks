@@ -1,0 +1,39 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "diorama_ftb_claims"
+version = "${version}"
+displayName = "Diorama FTB Claims"
+description = "A claims screen for FTB Chunks on Diorama's map: claim, unclaim and force load chunks, one at a time or by dragging an area."
+authors = "LeonardHM"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.diorama_ftb_claims]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.diorama_ftb_claims]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.diorama_ftb_claims]]
+modId = "diorama"
+mandatory = true
+versionRange = "[0.12.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.diorama_ftb_claims]]
+modId = "ftbchunks"
+mandatory = false
+versionRange = "[2001,)"
+ordering = "NONE"
+side = "BOTH"

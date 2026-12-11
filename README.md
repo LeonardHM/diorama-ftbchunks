@@ -23,7 +23,7 @@ Settings are in **Mods > Diorama Mods > Config** (file `config/diorama-mods.json
 
 One source tree (`common/`), one jar per loader: `forge-1.20.1/` and `neoforge-1.21.1/`.
 
-**On GitHub (easiest):** put the direct links to the original Diorama jars in `diorama-jar-url-forge.txt` and `diorama-jar-url-neoforge.txt`, enable Actions on the repository, then push to this branch or push a tag like `v0.1.0`. The jars are in the run's artifacts (and on the Release for a tag).
+**On GitHub (easiest):** enable Actions on the repository, then push to this branch or push a tag like `v0.1.0`. The workflow downloads the original Diorama version named in `diorama-version.txt` from Modrinth by itself. The jars are in the run's artifacts (and on the Release for a tag).
 
 **Locally:** put the original jars in `libs/forge/` and `libs/neoforge/` (they are only compiled against, never packed), then `./gradlew build` (Gradle needs JDK 25). Jars: `forge-1.20.1/build/libs/` and `neoforge-1.21.1/build/libs/`.
 

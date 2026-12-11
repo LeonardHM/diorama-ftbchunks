@@ -1,8 +1,7 @@
 name: Build and release
 # Runs on every push to this branch (the jars are kept as a downloadable artifact of the run) and on a tag
 # like v0.1.0 (the jars are also attached to a GitHub Release). Can be started by hand from the Actions tab too.
-# diorama-jar-url-forge.txt and diorama-jar-url-neoforge.txt hold the direct links to the ORIGINAL Diorama jars;
-# they are compiled against and never packed.
+# The ORIGINAL Diorama jars (the version in diorama-version.txt) are fetched from Modrinth, compiled against and never packed.
 on:
   push:
     branches: ['addon/**']
@@ -21,11 +20,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Download the original Diorama jars
+      - name: Download the original Diorama jars from Modrinth
         run: |
-          mkdir -p libs/forge libs/neoforge
-          curl -fL "$(cat diorama-jar-url-forge.txt)" -o libs/forge/diorama.jar
-          curl -fL "$(cat diorama-jar-url-neoforge.txt)" -o libs/neoforge/diorama.jar
+          VERSION="$(cat diorama-version.txt)"
+          fetch() { # loader, minecraft version, output folder
+            URL="$(curl -fsSL -A "LeonardHM/diorama-mods (github actions)" -G "https://api.modrinth.com/v2/project/diorama-map/version" \
+              --data-urlencode "loaders=[\"$1\"]" --data-urlencode "game_versions=[\"$2\"]" \
+              | jq -r --arg v "$VERSION" '[.[] | select(.version_number | startswith($v))][0].files | (map(select(.primary))[0] // .[0]).url')"
+            if [ -z "$URL" ] || [ "$URL" = "null" ]; then echo "No Diorama $VERSION found for $1 $2 on Modrinth"; exit 1; fi
+            echo "$1 $2: $URL"
+            mkdir -p "$3"
+            curl -fsSL -A "LeonardHM/diorama-mods (github actions)" "$URL" -o "$3/diorama.jar"
+          }
+          fetch forge 1.20.1 libs/forge
+          fetch neoforge 1.21.1 libs/neoforge
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build --no-daemon
       - name: Collect the jars

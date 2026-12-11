@@ -282,13 +282,7 @@ public final class ExportScreen extends Screen {
 			//?} else {
 			/*// 1.20.1's checkbox has no builder and tells no one it changed.
 			Component label = Component.translatable("diorama.export.drawings");
-			this.addRenderableWidget(new Checkbox(6, 104, 24 + this.font.width(label), 20, label, this.withDrawings) {
-				@Override
-				public void onPress() {
-					super.onPress();
-					ExportScreen.this.withDrawings = this.selected();
-				}
-			});
+			this.addRenderableWidget(new LegacyCheckbox(6, 104, 24 + this.font.width(label), 20, label, this.withDrawings, value -> this.withDrawings = value));
 			*///?}
 		}
 		if (this.hasNight()) {
@@ -301,13 +295,7 @@ public final class ExportScreen extends Screen {
 				.build());
 			//?} else {
 			/*Component label = Component.translatable("diorama.export.night");
-			this.addRenderableWidget(new Checkbox(6, y, 24 + this.font.width(label), 20, label, this.atNight) {
-				@Override
-				public void onPress() {
-					super.onPress();
-					ExportScreen.this.atNight = this.selected();
-				}
-			});
+			this.addRenderableWidget(new LegacyCheckbox(6, y, 24 + this.font.width(label), 20, label, this.atNight, value -> this.atNight = value));
 			*///?}
 		}
 		// The corners, under whichever checkboxes there are: X and Z of one, then of the other.
@@ -316,15 +304,9 @@ public final class ExportScreen extends Screen {
 		String[] kept = this.corners[0] == null ? null : this.cornerText.clone();
 		for (int i = 0; i < 4; i++) {
 			int field = i;
-			EditBox box = new EditBox(this.font, 14 + i % 2 * 52, this.cornersY + 11 + i / 2 * 18, 40, 16, Component.translatable(i % 2 == 0 ? "diorama.waypoint.x" : "diorama.waypoint.z")) {
-				// Typing and pasting both come through here, a paste all at once.
-				@Override
-				public void insertText(String text) {
-					if (!ExportScreen.this.pasted(field, text)) {
-						super.insertText(text);
-					}
-				}
-			};
+			// Typing and pasting both come through the box's insertText, a paste all at once.
+			EditBox box = new PasteBox(this.font, 14 + i % 2 * 52, this.cornersY + 11 + i / 2 * 18, 40, 16,
+				Component.translatable(i % 2 == 0 ? "diorama.waypoint.x" : "diorama.waypoint.z"), pasted -> this.pasted(field, pasted));
 			// Nothing in the world is longer than "-30000000".
 			box.setMaxLength(9);
 			box.setResponder(text -> this.typed(field, text));

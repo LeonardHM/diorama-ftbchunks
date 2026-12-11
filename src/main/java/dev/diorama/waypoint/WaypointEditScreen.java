@@ -232,13 +232,7 @@ public final class WaypointEditScreen extends Screen {
 		//?} else {
 		/*// 1.20.1's checkbox has no builder and tells no one it changed: a 20 pixel box with the
 		// label 4 pixels right of it.
-		Checkbox box = new Checkbox(0, 0, Math.min(24 + this.font.width(label), maxWidth), 20, label, selected) {
-			@Override
-			public void onPress() {
-				super.onPress();
-				set.accept(this.selected());
-			}
-		};
+		Checkbox box = new dev.diorama.LegacyCheckbox(0, 0, Math.min(24 + this.font.width(label), maxWidth), 20, label, selected, set);
 		*///?}
 		// Not through the builder: from 26.2 it keeps a tooltip only for a label too long to show.
 		box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("diorama.waypoint." + key + ".tooltip")));

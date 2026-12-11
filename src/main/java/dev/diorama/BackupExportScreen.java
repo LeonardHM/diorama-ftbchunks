@@ -232,13 +232,7 @@ public final class BackupExportScreen extends Screen {
 		Checkbox box = Checkbox.builder(label, this.font).selected(selected).maxWidth(maxWidth).onValueChange((b, value) -> changed.accept(value)).build();
 		//?} else {
 		/*// 1.20.1's checkbox has no builder and tells no one it changed.
-		Checkbox box = new Checkbox(0, 0, Math.min(24 + this.font.width(label), maxWidth), 20, label, selected) {
-			@Override
-			public void onPress() {
-				super.onPress();
-				changed.accept(this.selected());
-			}
-		};
+		Checkbox box = new LegacyCheckbox(0, 0, Math.min(24 + this.font.width(label), maxWidth), 20, label, selected, changed);
 		*///?}
 		box.setPosition(x, y);
 		return box;

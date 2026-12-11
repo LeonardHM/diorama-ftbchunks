@@ -929,25 +929,10 @@ public final class SettingsScreen extends Screen {
 		// the label 4 pixels right of it, as wide as both, and no wider than the column. It draws
 		// its label on one line whatever its width, so a long one is drawn here, wrapped.
 		java.util.List<net.minecraft.util.FormattedCharSequence> lines = font.split(label, Math.max(1, maxWidth - 24));
-		return new Checkbox(0, 0, Math.min(24 + font.width(label), maxWidth), 20, label, selected, false) {
-			@Override
-			public void onPress() {
-				super.onPress();
-				set.accept(this.selected());
-				Settings.get().save();
-			}
-
-			@Override
-			public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
-				super.renderWidget(graphics, mouseX, mouseY, a);
-				int color = 0xE0E0E0 | net.minecraft.util.Mth.ceil(this.alpha * 255.0F) << 24;
-				int y = this.getY() + (this.height - lines.size() * font.lineHeight) / 2 + 1;
-				for (net.minecraft.util.FormattedCharSequence line : lines) {
-					graphics.drawString(font, line, this.getX() + 24, y, color);
-					y += font.lineHeight;
-				}
-			}
-		};
+		return new LegacyCheckbox(0, 0, Math.min(24 + font.width(label), maxWidth), 20, label, selected, value -> {
+			set.accept(value);
+			Settings.get().save();
+		}, font, lines);
 		*///?}
 	}
 

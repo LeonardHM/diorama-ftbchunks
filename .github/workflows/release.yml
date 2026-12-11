@@ -1,8 +1,10 @@
 name: Release
-# Push a tag like v0.13.0-mods.1 (or run by hand) to build every version of Diorama with these modifications
+# Runs on every push to this branch (jars kept as an artifact of the run) and on a tag like v0.13.0-mods.1 (jars also on a Release).
+# Before: (or run by hand) to build every version of Diorama with these modifications
 # and attach the jars to a GitHub Release.
 on:
   push:
+    branches: ['release/**']
     tags: ['v*']
   workflow_dispatch:
 
@@ -19,8 +21,9 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build --no-daemon
+      - run: ./gradlew build --no-daemon --continue
       - name: Collect the jars
+        if: always()
         run: |
           mkdir -p dist
           find versions -path '*/build/libs/*.jar' ! -name '*-sources.jar' ! -name '*-dev*.jar' -exec cp {} dist/ \;

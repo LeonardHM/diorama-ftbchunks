@@ -90,7 +90,7 @@ public final class InfoLines {
 		Line time = null;
 		if (settings.gameTime != Settings.GameTime.OFF && cfg.timeSize > 0) {
 			mc.level.updateSkyBrightness();
-			time = new Line(MinimapHud.gameTime(settings.gameTime, mc.level.getDayTime()), mc.level.isDarkOutside() ? BED_TIME_COLOR : INFO_COLOR,
+			time = new Line(MinimapHud.gameTime(settings.gameTime, mc.level.getDayTime()), mc.level.isNight() ? BED_TIME_COLOR : INFO_COLOR,
 				TextSize.scale(cfg.timeSize), NO_SWATCH);
 		}
 		List<Line> ordered = new ArrayList<>(4);

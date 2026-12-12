@@ -33,5 +33,6 @@
 	"diorama_mods.menu.unclaim": "Remover claim do chunk",
 	"diorama_mods.menu.forceload": "Ativar carregamento forçado",
 	"diorama_mods.menu.unforceload": "Desativar carregamento forçado",
-	"diorama_mods.menu.too_big": "Chunks demais: no máximo %s por vez"
+	"diorama_mods.menu.too_big": "Chunks demais: no máximo %s por vez",
+	"diorama_mods.config.extras": "Extras"
 }

@@ -33,5 +33,6 @@
 	"diorama_mods.menu.unclaim": "Unclaim chunk",
 	"diorama_mods.menu.forceload": "Enable force loading",
 	"diorama_mods.menu.unforceload": "Disable force loading",
-	"diorama_mods.menu.too_big": "Too many chunks: at most %s at once"
+	"diorama_mods.menu.too_big": "Too many chunks: at most %s at once",
+	"diorama_mods.config.extras": "Extras"
 }

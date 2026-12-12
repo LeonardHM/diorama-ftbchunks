@@ -8,7 +8,8 @@
 		"MapTileAccess",
 		"MinimapHudMixin",
 		"RadarMixin",
-		"MapScreenMixin"
+		"MapScreenMixin",
+		"SettingsScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0

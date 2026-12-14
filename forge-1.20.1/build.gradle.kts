@@ -6,7 +6,7 @@ plugins {
 
 version = "${rootProject.property("mod_version")}+forge-1.20.1"
 group = "dev.leonardhm"
-base.archivesName = "diorama-mods"
+base.archivesName = "diorama-extras"
 
 repositories {
 	mavenCentral()
@@ -75,7 +75,7 @@ val generatePackMetadata = tasks.register("generatePackMetadata") {
 	doLast {
 		output.get().file("pack.mcmeta").asFile.apply {
 			parentFile.mkdirs()
-			writeText("{\"pack\": {\"description\": \"Diorama Mods\", \"pack_format\": 15}}\n")
+			writeText("{\"pack\": {\"description\": \"Diorama Extras\", \"pack_format\": 15}}\n")
 		}
 	}
 }

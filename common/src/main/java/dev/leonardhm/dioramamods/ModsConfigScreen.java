@@ -1,7 +1,11 @@
 package dev.leonardhm.dioramamods;
 
+import dev.diorama.Claims;
 import dev.diorama.MinimapHud;
+import dev.diorama.Settings;
+import dev.diorama.render.TextSize;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -24,9 +28,6 @@ public final class ModsConfigScreen extends Screen {
 	private static final int ROW = 24;
 	private static final int WIDTH = 200;
 	private static final int PREVIEW_ROOM = 140;
-	/** Sizes run Off, then 50% to 300% in steps of 10: 26 steps above Off. */
-	private static final int STEPS = 26;
-
 	private final @Nullable Screen parent;
 	private final MinimapHud preview = new MinimapHud();
 	private final List<AbstractWidget> rows = new ArrayList<>();
@@ -52,34 +53,57 @@ public final class ModsConfigScreen extends Screen {
 		this.bottom = this.height - 32;
 		int x = this.side / 2 - WIDTH / 2;
 		int y = 0;
-		this.add(this.cycle(x, "claim_style", Cfg.ClaimsStyle.values(), () -> cfg.claimsStyle, v -> cfg.claimsStyle = v), y);
-		y += ROW;
-		this.add(this.cycle(x, "claim_color", Cfg.ClaimColor.values(), () -> cfg.claimColor, v -> cfg.claimColor = v), y);
-		y += ROW;
+		boolean claims = Claims.supported();
+		boolean time = Settings.get().gameTime != Settings.GameTime.OFF;
+		if (claims) {
+			this.add(this.cycle(x, "claim_style", Cfg.ClaimsStyle.values(), () -> cfg.claimsStyle, v -> cfg.claimsStyle = v), y);
+			y += ROW;
+			this.add(this.cycle(x, "claim_color", Cfg.ClaimColor.values(), () -> cfg.claimColor, v -> cfg.claimColor = v), y);
+			y += ROW;
+		}
 		this.add(this.cycle(x, "text_align", Cfg.Align.values(), () -> cfg.textAlign, v -> cfg.textAlign = v), y);
 		y += ROW;
 		this.add(new SizeSlider(x, "coords_size", () -> cfg.coordsSize, v -> cfg.coordsSize = v), y);
 		y += ROW;
 		this.add(new SizeSlider(x, "biome_size", () -> cfg.biomeSize, v -> cfg.biomeSize = v), y);
 		y += ROW;
-		this.add(new SizeSlider(x, "claim_size", () -> cfg.claimSize, v -> cfg.claimSize = v), y);
-		y += ROW;
-		this.add(new SizeSlider(x, "time_size", () -> cfg.timeSize, v -> cfg.timeSize = v), y);
-		y += ROW;
+		if (claims) {
+			this.add(new SizeSlider(x, "claim_size", () -> cfg.claimSize, v -> cfg.claimSize = v), y);
+			y += ROW;
+		}
+		// Not offered while Diorama's own Game time is Off: that line isn't shown then.
+		if (time) {
+			this.add(new SizeSlider(x, "time_size", () -> cfg.timeSize, v -> cfg.timeSize = v), y);
+			y += ROW;
+		}
 		this.add(new SizeSlider(x, "radar_size", () -> cfg.radarTextSize, v -> cfg.radarTextSize = v), y);
 		y += ROW;
 		for (int i = 0; i < cfg.order.size(); i++) {
+			String kind = cfg.order.get(i);
+			if (("L".equals(kind) && !claims) || ("T".equals(kind) && !time)) {
+				continue;
+			}
+			int previous = -1;
+			for (int j = i - 1; j >= 0 && previous < 0; j--) {
+				previous = this.shown(cfg.order.get(j), claims, time) ? j : -1;
+			}
+			int next = -1;
+			for (int j = i + 1; j < cfg.order.size() && next < 0; j++) {
+				next = this.shown(cfg.order.get(j), claims, time) ? j : -1;
+			}
 			int index = i;
-			Component name = Component.translatable("diorama_mods.line." + cfg.order.get(i));
+			int up = previous;
+			int down = next;
+			Component name = Component.translatable("diorama_mods.line." + kind);
 			Button label = Button.builder(Component.literal(name.getString()), b -> { }).bounds(x, 0, WIDTH - 48, 20).build();
 			label.active = false;
 			this.add(label, y);
-			Button up = Button.builder(Component.literal("▲"), b -> this.move(index, -1)).bounds(x + WIDTH - 46, 0, 22, 20).build();
-			up.active = index > 0;
-			this.add(up, y);
-			Button down = Button.builder(Component.literal("▼"), b -> this.move(index, 1)).bounds(x + WIDTH - 22, 0, 22, 20).build();
-			down.active = index < cfg.order.size() - 1;
-			this.add(down, y);
+			Button upButton = Button.builder(Component.literal("▲"), b -> this.swap(index, up)).bounds(x + WIDTH - 46, 0, 22, 20).build();
+			upButton.active = up >= 0;
+			this.add(upButton, y);
+			Button downButton = Button.builder(Component.literal("▼"), b -> this.swap(index, down)).bounds(x + WIDTH - 22, 0, 22, 20).build();
+			downButton.active = down >= 0;
+			this.add(downButton, y);
 			y += 22;
 		}
 		this.contentHeight = y;
@@ -108,10 +132,12 @@ public final class ModsConfigScreen extends Screen {
 		}
 	}
 
-	private void move(int index, int by) {
-		List<String> order = Cfg.get().order;
-		String kind = order.remove(index);
-		order.add(index + by, kind);
+	private boolean shown(String kind, boolean claims, boolean time) {
+		return !(("L".equals(kind) && !claims) || ("T".equals(kind) && !time));
+	}
+
+	private void swap(int index, int other) {
+		Collections.swap(Cfg.get().order, index, other);
 		Cfg.save();
 		this.rebuildWidgets();
 	}
@@ -135,55 +161,67 @@ public final class ModsConfigScreen extends Screen {
 		return percent == 0 ? Component.translatable("diorama_mods.config.off") : Component.literal(percent + "%");
 	}
 
-	/** A slider over Off and 50% to 300%, saving as it moves. */
+	/**
+	 * A slider over Off and the sizes Diorama can really draw at this GUI scale, the same steps as
+	 * its own sliders: text is drawn at whole screen pixels, so other percentages would look alike.
+	 */
 	private static final class SizeSlider extends AbstractSliderButton {
 		private final String key;
+		private final int[] sizes;
 		private final IntSupplier get;
 		private final IntConsumer set;
 
 		SizeSlider(int x, String key, IntSupplier get, IntConsumer set) {
-			super(x, 0, WIDTH, 20, Component.empty(), toValue(get.getAsInt()));
+			this(x, key, withOff(TextSize.sizes()), get, set);
+		}
+
+		private SizeSlider(int x, String key, int[] sizes, IntSupplier get, IntConsumer set) {
+			super(x, 0, WIDTH, 20, Component.empty(), nearest(sizes, get.getAsInt()) / (double) (sizes.length - 1));
 			this.key = key;
+			this.sizes = sizes;
 			this.get = get;
 			this.set = set;
 			this.updateMessage();
 		}
 
-		private static double toValue(int percent) {
-			if (percent <= 0) {
-				return 0;
-			}
-			int step = Math.max(1, Math.min(STEPS, (percent - 40) / 10));
-			return step / (double) STEPS;
+		private static int[] withOff(int[] sizes) {
+			int[] out = new int[sizes.length + 1];
+			System.arraycopy(sizes, 0, out, 1, sizes.length);
+			return out;
 		}
 
-		private int percent() {
-			int step = (int) Math.round(this.value * STEPS);
-			return step == 0 ? 0 : 40 + 10 * step;
+		private static int nearest(int[] sizes, int percent) {
+			int best = 0;
+			for (int i = 1; i < sizes.length; i++) {
+				if (Math.abs(sizes[i] - percent) < Math.abs(sizes[best] - percent)) {
+					best = i;
+				}
+			}
+			return best;
+		}
+
+		private int index() {
+			return (int) Math.round(this.value * (this.sizes.length - 1));
 		}
 
 		@Override
 		protected void updateMessage() {
 			if (this.key != null) {
-				this.setMessage(Component.translatable("diorama_mods.config." + this.key).append(": ").append(sizeText(this.percent())));
+				this.setMessage(Component.translatable("diorama_mods.config." + this.key).append(": ").append(sizeText(this.sizes[this.index()])));
 			}
 		}
 
 		@Override
 		protected void applyValue() {
-			int percent = this.percent();
+			int index = this.index();
+			// The handle jumps to the step it is on.
+			this.value = index / (double) (this.sizes.length - 1);
+			int percent = this.sizes[index];
 			if (percent != this.get.getAsInt()) {
 				this.set.accept(percent);
 				Cfg.save();
 			}
 		}
-	}
-
-	/**
-	 * 1.21's Screen.render draws the blurred background itself, after everything else here,
-	 * which would blur the whole screen. No @Override: 1.20.1 has no such method.
-	 */
-	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 	}
 
 	@Override

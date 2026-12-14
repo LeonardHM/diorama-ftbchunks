@@ -6,7 +6,7 @@ plugins {
 
 version = "${rootProject.property("mod_version")}+neoforge-1.21.1"
 group = "dev.leonardhm"
-base.archivesName = "diorama-mods"
+base.archivesName = "diorama-extras"
 
 repositories {
 	mavenCentral()

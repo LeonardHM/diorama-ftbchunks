@@ -39,7 +39,7 @@ jobs:
       - name: Collect the jars
         run: |
           mkdir -p dist
-          cp forge-1.20.1/build/libs/diorama-mods-*.jar neoforge-1.21.1/build/libs/diorama-mods-*.jar dist/
+          cp forge-1.20.1/build/libs/diorama-extras-*.jar neoforge-1.21.1/build/libs/diorama-extras-*.jar dist/
           ls dist
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
@@ -49,5 +49,5 @@ jobs:
           generate_release_notes: true
       - uses: actions/upload-artifact@v4
         with:
-          name: diorama-mods
+          name: diorama-extras
           path: dist/*.jar

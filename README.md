@@ -1,4 +1,4 @@
-# Diorama Mods
+# Diorama Extras - More options / FTB Chunks compact
 
 A Mixin addon for the **original [Diorama](https://github.com/SunkenInTime/diorama) 0.13.0** on **Forge 1.20.1** and **NeoForge 1.21.1**. Install the original Diorama jar for your loader and this one together; nothing of Diorama is replaced.
 
@@ -10,11 +10,11 @@ A Mixin addon for the **original [Diorama](https://github.com/SunkenInTime/diora
 - **Radar text size**: its own size for the names on the minimap's radar.
 - **Portuguese (pt_br) translation** of all of Diorama 0.13.0.
 
-Settings are in **Mods > Diorama Mods > Config** (file `config/diorama-mods.json`). Diorama's own settings file is not touched, and its own Minimap-tab text size still sets the compass.
+Settings are in the **Extras** button next to Done in Diorama's own settings (or Mods > Diorama Extras > Config): the minimap stays on the right and shows every change live. Size sliders offer the same steps as Diorama's own, and the Time and claim options are hidden while Game time is Off or FTB Chunks is missing. The file is `config/diorama-mods.json`. Diorama's own settings file is not touched, and its own Minimap-tab text size still sets the compass.
 
 ## Limits (be aware)
 
-- Not compiled or run yet by its author: the first build may need small fixes.
+- Tested in game on NeoForge 1.21.1; Forge 1.20.1 builds but is less tested.
 - Every hook is optional: if a Diorama update renames something, that feature switches itself off and the game still starts (see the log for `diorama_mods`). It is written for Diorama **0.13.x** only.
 - Claim lines and menu entries read claims from FTB Chunks through Diorama; "Unclaim" is offered for any claimed chunk and the server decides.
 - Diorama's original "Coordinates / Biome" tickboxes no longer hide those lines; use the sizes here.

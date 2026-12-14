@@ -179,6 +179,13 @@ public final class ModsConfigScreen extends Screen {
 		}
 	}
 
+	/**
+	 * 1.21's Screen.render draws the blurred background itself, after everything else here,
+	 * which would blur the whole screen. No @Override: 1.20.1 has no such method.
+	 */
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+	}
+
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		graphics.fill(0, 0, this.width, this.height, 0x80000000);
